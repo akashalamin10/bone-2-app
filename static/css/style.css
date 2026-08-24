@@ -1,0 +1,478 @@
+/* ============================================================
+   BONE-FRACTURE AI :: Professional Clinical Web-App Theme
+   Clean white background · Medical-grade UI
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #F8FAFC;
+  --panel: #FFFFFF;
+  --panel-2: #F1F5F9;
+  --border: #E2E8F0;
+
+  --ink: #0F172A;
+  --ink-dim: #475569;
+  --ink-faint: #94A3B8;
+
+  --indigo: #4F46E5;
+  --indigo-dark: #3730A3;
+  --indigo-light: #818CF8;
+  --teal: #0D9488;
+  --violet: #7C3AED;
+
+  --comminuted: #DC2626;
+  --comminuted-wash: #FEE2E2;
+  --simple: #059669;
+  --simple-wash: #D1FAE5;
+  --amber: #D97706;
+  --amber-wash: #FEF3C7;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.10);
+}
+
+/* Kill Streamlit chrome */
+#MainMenu, header, footer { visibility: hidden; }
+.block-container {
+  padding-top: 1.2rem !important;
+  padding-bottom: 2rem !important;
+  max-width: 1180px;
+}
+
+html, body, [class*="css"] {
+  font-family: 'Inter', sans-serif !important;
+  color: var(--ink);
+}
+
+.stApp { background: var(--bg); }
+
+/* ---------------- HEADER ---------------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: linear-gradient(125deg, #1E1B4B 0%, #4F46E5 50%, #0D9488 100%);
+  border-radius: 18px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.app-header::after {
+  content: "";
+  position: absolute;
+  top: -50px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.logo-wordmark {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.logo-main { color: #FFFFFF; }
+.logo-accent { color: #A5F3FC; }
+.app-subtitle {
+  color: rgba(255,255,255,0.88);
+  font-size: 0.88rem;
+  margin-top: 6px;
+  max-width: 480px;
+  line-height: 1.45;
+}
+.header-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat-chip {
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  padding: 10px 16px;
+  text-align: center;
+  min-width: 90px;
+}
+.stat-val {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.stat-lbl {
+  display: block;
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+
+/* ---------------- PIPELINE BAR ---------------- */
+.pipeline-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+  font-family: 'JetBrains Mono', monospace;
+  box-shadow: var(--shadow-sm);
+}
+.pipe-model {
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #EEF2FF;
+  color: var(--indigo);
+}
+.pipe-sep { color: var(--ink-faint); font-weight: 600; }
+.pipe-arrow { color: var(--indigo); font-weight: 700; }
+.pipe-gate {
+  color: #FFFFFF;
+  font-weight: 700;
+  background: linear-gradient(120deg, var(--indigo), var(--teal));
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* ---------------- SECTION CARD ---------------- */
+.section-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--indigo);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.section-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 6px 0;
+}
+.section-desc {
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+}
+
+/* ---------------- STATUS BANNER ---------------- */
+.status-banner {
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.status-live {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+}
+.status-demo {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+}
+
+/* ---------------- UPLOAD ZONE ---------------- */
+.upload-hint {
+  background: var(--panel-2);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  color: var(--ink-dim);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* ---------------- RESULT HERO ---------------- */
+.result-hero {
+  border-top-color: var(--indigo);
+}
+.diagnosis-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.diagnosis-body { flex: 1; min-width: 240px; }
+.diagnosis-meta-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.diagnosis-mode-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #EEF2FF;
+  color: var(--indigo);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.severity-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.diagnosis-name {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  line-height: 1.25;
+}
+.disease-description {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0 0 14px 0;
+}
+.confidence-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ci-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ci-track {
+  flex: 1;
+  min-width: 120px;
+  height: 8px;
+  background: #E2E8F0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ci-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.ci-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.confidence-ring-wrapper { flex-shrink: 0; }
+.conf-svg { width: 110px; height: 110px; }
+
+/* ---------------- ACTION / CLINICAL NOTE ---------------- */
+.action-card {
+  border-top-color: var(--amber);
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 60%);
+}
+.action-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.action-text {
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------------- REFERRAL CARD ---------------- */
+.scs-card { border-top-color: var(--teal); }
+.scs-top { margin-bottom: 10px; }
+.referral-ok {
+  background: var(--simple-wash);
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.referral-warn {
+  background: var(--comminuted-wash);
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ---------------- PROBABILITY BARS ---------------- */
+.prob-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.prob-label {
+  width: 180px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.prob-track {
+  flex: 1;
+  height: 10px;
+  background: #E2E8F0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.prob-fill {
+  height: 100%;
+  border-radius: 5px;
+}
+.prob-val {
+  width: 52px;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+
+/* ---------------- MODEL CARDS ---------------- */
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.model-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.model-card-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.model-card-pred {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.model-card-conf {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* ---------------- GRADCAM SECTION ---------------- */
+.gradcam-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  .gradcam-grid { grid-template-columns: 1fr; }
+}
+.gradcam-item {
+  text-align: center;
+}
+.gradcam-item img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.gradcam-caption {
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ---------------- FOOTER ---------------- */
+.app-footer {
+  text-align: center;
+  padding: 20px 10px 8px;
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+.app-footer strong { color: var(--ink-dim); }
+
+/* ---------------- METRIC PILLS ---------------- */
+.metric-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.metric-pill {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-width: 110px;
+  text-align: center;
+}
+.metric-pill-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+.metric-pill-lbl {
+  font-size: 0.68rem;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+/* Streamlit overrides */
+div[data-testid="stFileUploader"] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+}
+.stButton > button {
+  background: linear-gradient(120deg, var(--indigo), var(--teal)) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  padding: 0.55rem 1.4rem !important;
+  box-shadow: var(--shadow-sm);
+}
+.stButton > button:hover {
+  opacity: 0.92;
+  box-shadow: var(--shadow-md);
+}
